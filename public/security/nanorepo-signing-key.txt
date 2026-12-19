@@ -1,33 +1,31 @@
-NanoOS Package Repository Signing Key
-=====================================
+NanoOS Package Repository Signing Keys
+======================================
 
-This is the independently hosted fingerprint notice for the initial NanoOS
-package repository signing key. Verify this fingerprint before trusting the
-matching public key for NanoOS package or repository database signatures.
-
-User ID: NanoOS Repository Signing
+Current signing key
+-------------------
+User ID: NanoOS Repository Signing 2026
 Algorithm: Ed25519
 Full OpenPGP fingerprint:
-D35A46A77EDBFD4F069B71ACB329E36F597CD358
+C90BFE242C42F572EE703AA0162B37A525C76C27
 
 Grouped fingerprint:
-D35A 46A7 7EDB FD4F 069B 71AC B329 E36F 597C D358
+C90B FE24 2C42 F572 EE70 3AA0 162B 37A5 25C7 6C27
 
-Long key ID: B329E36F597CD358
-Created: 2026-11-04
-Expires: 2028-11-03
+Created: 2026-12-19
+Expires: 2028-12-18
 
 Public key file:
-https://github.com/falconediz911-stack/NanoRepo/blob/main/keys/nanoos-repo-signing-2026.asc
+https://github.com/falconediz911-stack/NanoRepo/blob/nanoos-apps/packages/nanoos-repo-meta/nanoos-repo-signing-2026-12.asc
 
-Keyring package:
-nanoos-keyring
+Previous signing key (retained for historical signatures)
+---------------------------------------------------------
+Full fingerprint:
+D35A46A77EDBFD4F069B71ACB329E36F597CD358
 
 IMPORTANT:
-Compare the complete fingerprint above with the fingerprint shown by GPG
-for the public key file. Do not trust the key based only on its short key ID,
-a filename, or a fingerprint copied from the same unverified download source.
+Compare the complete current fingerprint above with the fingerprint shown
+by GPG for the downloaded public key. Do not trust the key based only on a
+short key ID or a fingerprint copied from the same download source.
 
-The corresponding private key is not published here. If this signing key is
-revoked or replaced, this notice must be updated through the official
-NanoOS website and the replacement fingerprint independently verified.
+The private signing key is not published here. It is held in an encrypted
+local GPG home with an encrypted backup kept offline.
