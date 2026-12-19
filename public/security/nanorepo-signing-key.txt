@@ -15,7 +15,7 @@ Created: 2026-12-19
 Expires: 2028-12-18
 
 Public key file:
-https://github.com/falconediz911-stack/NanoRepo/blob/nanoos-apps/packages/nanoos-repo-meta/nanoos-repo-signing-2026-12.asc
+https://github.com/falconediz911-stack/NanoRepo/blob/nanoos-apps/packages/nanoos-repo-meta/nanoos-repo-signing-2026-12.key
 
 Previous signing key (retained for historical signatures)
 ---------------------------------------------------------
