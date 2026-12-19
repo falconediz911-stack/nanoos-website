@@ -27,5 +27,5 @@ Compare the complete current fingerprint above with the fingerprint shown
 by GPG for the downloaded public key. Do not trust the key based only on a
 short key ID or a fingerprint copied from the same download source.
 
-The private signing key is not published here. It is held in an encrypted
-local GPG home with an encrypted backup kept offline.
+The private signing key is not published here. It is protected in a local
+GPG home; only the public key is distributed.
