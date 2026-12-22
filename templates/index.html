@@ -24,7 +24,7 @@
         <a class="btn" href="#download">Download NanoOS Gaming</a>
         <a class="btn ghost" href="{{ get_url(path='/wiki/install/') }}">Install guide</a>
       </div>
-      <div class="fileinfo" data-feed="/releases/latest.json"><span data-release="line">{{ rel.product }} {{ rel.version }} · {{ rel.size / 1073741824 | round(precision=1) }} GB · x86_64</span></div>
+      <div class="fileinfo" data-feed="/releases/latest.json"><span data-release="line">{{ rel.product }} {{ rel.version }} · {{ (rel.size / 1073741824) | round(precision=1) }} GB · x86_64</span></div>
     </div>
   </div>
 </section>
@@ -93,7 +93,7 @@
         <p data-release="summary">{{ r.summary }}</p>
         <dl class="kv">
           <dt>Released</dt><dd data-release="date">{{ r.published_at | date(format="%B %-d, %Y") }}</dd>
-          <dt>Size</dt><dd data-release="size">{{ r.size / 1073741824 | round(precision=1) }} GB</dd>
+          <dt>Size</dt><dd data-release="size">{{ (r.size / 1073741824) | round(precision=1) }} GB</dd>
           <dt>SHA-256</dt><dd><span class="hash"><code data-release="sha256">{{ r.sha256 }}</code><button class="icon-btn" type="button" data-copy="sha256" aria-label="Copy the {{ e.name }} checksum" title="Copy">⧉</button></span></dd>
         </dl>
         <p class="links">
