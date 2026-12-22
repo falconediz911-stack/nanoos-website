@@ -49,6 +49,7 @@ points = ["KDE Plasma by default, 7 other desktops", "Steam, Proton, Gamescope, 
 [[extra.editions]]
 id = "basic"
 name = "NanoOS Basic"
+release = "basic"
 text = "A clean desktop without the gaming stack, for work and older machines."
 points = ["Same base and signed updates", "Its own NanoOS Fluffy kernel", "Lighter install"]
 

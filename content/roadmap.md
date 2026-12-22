@@ -9,12 +9,13 @@ template = "page.html"
 - All NanoOS apps rewritten in Rust: Welcome, Control Center, Kernel Manager and Game Mode. They start faster and use less memory.
 - Game Mode library that finds games from Steam, Heroic, Lutris, Bottles and more.
 - **nanochwd**, **rate-mirrors-nano** and **nanopkg**: hardware detection, the fastest mirrors near you, and package sizes before pacman changes anything. All in NanoRepo.
+- **NanoOS Basic 1.0**: NanoOS without the gaming stack.
 - A new website with its own wiki.
 
 ## Working on now
 
 - **NanoOS CLI installer** (`nanoos-install`): a fast terminal installer next to the graphical one.
-- **NanoOS Basic** and **NanoOS Handheld** releases.
+- **NanoOS Handheld**: the first release candidate.
 - **nanoos-chroot**: repair an installed NanoOS from the live USB, with snapshots and one-word fixes. Built, coming with the next ISO.
 
 ## Next
