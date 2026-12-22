@@ -21,6 +21,10 @@ text = "Packages from NanoRepo are signed, Secure Boot works through a signed sh
 link = "/wiki/secure-boot/"
 
 [[extra.gallery]]
+file = "game-mode-library"
+caption = "Game Mode: every game from every launcher in one library"
+
+[[extra.gallery]]
 file = "control-center"
 caption = "Control Center: your system at a glance"
 
