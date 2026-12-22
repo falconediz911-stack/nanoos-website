@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page"><div class="wrap">
+  <h1>{{ section.title }}</h1>
+  <p class="muted">{{ section.description }} <a href="{{ get_url(path='atom.xml') }}">Feed</a></p>
+  <div class="post-list">
+    {% for p in section.pages %}
+    <a class="post" href="{{ p.permalink | safe }}"><time>{{ p.date | date(format="%B %-d, %Y") }}</time><br><strong>{{ p.title }}</strong><br><span class="muted">{{ p.description }}</span></a>
+    {% endfor %}
+  </div>
+</div></div>
+{% endblock %}

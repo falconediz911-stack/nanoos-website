@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- if page is defined and page.title %}{% set t = page.title ~ " · NanoOS" %}{% elif section is defined and section.title and section.path != "/" %}{% set t = section.title ~ " · NanoOS" %}{% else %}{% set t = "NanoOS 2.0: Your Linux, Refined." %}{% endif %}
+{%- if page is defined and page.description %}{% set d = page.description %}{% elif section is defined and section.description %}{% set d = section.description %}{% else %}{% set d = config.description %}{% endif %}
+<title>{{ t }}</title>
+<meta name="description" content="{{ d }}">
+<meta property="og:title" content="{{ t }}">
+<meta property="og:description" content="{{ d }}">
+<meta property="og:image" content="{{ get_url(path='shots/game-mode-library.webp') }}">
+<meta name="theme-color" content="#0b1118">
+<link rel="icon" href="{{ get_url(path='favicon.svg') }}" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="NanoOS news" href="{{ get_url(path='atom.xml') }}">
+<link rel="stylesheet" href="{{ get_url(path='style.css', cachebust=true) }}">
+<script>try{var s=localStorage.getItem("theme");if(s)document.documentElement.dataset.theme=s;else if(matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.dataset.theme="light"}catch(e){}</script>
+{% block head %}{% endblock %}
+</head>
+<body>
+{% if current_path is defined %}{% set here = current_path %}{% else %}{% set here = "/404" %}{% endif %}
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="{{ get_url(path='/') }}"><img src="{{ get_url(path='img/logo.svg') }}" alt="">NanoOS</a>
+    <nav class="nav" id="nav">
+      <a href="{{ get_url(path='/') }}#features"{% if here == "/" %} class="on"{% endif %}>Features</a>
+      <a href="{{ get_url(path='/wiki/') }}"{% if "/wiki" in here %} class="on"{% endif %}>Wiki</a>
+      <a href="{{ get_url(path='/news/') }}"{% if "/news" in here %} class="on"{% endif %}>News</a>
+      <a href="{{ get_url(path='/roadmap/') }}"{% if "/roadmap" in here %} class="on"{% endif %}>Roadmap</a>
+      <a href="{{ config.extra.github }}">GitHub</a>
+    </nav>
+    <div class="spacer"></div>
+    <button class="icon-btn" id="theme" type="button" aria-label="Switch light or dark mode">◐</button>
+    <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Menu" aria-controls="nav">☰</button>
+    <a class="btn small" href="{{ get_url(path='/') }}#download">Download</a>
+  </div>
+</header>
+<main>
+{% block content %}{% endblock %}
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <strong style="color:var(--text)">NanoOS</strong> · Your Linux, Refined.<br>
+      Built on Arch Linux. Not affiliated with Arch Linux.
+    </div>
+    <div class="links">
+      <a href="{{ get_url(path='/wiki/') }}">Wiki</a>
+      <a href="{{ get_url(path='/news/') }}">News</a>
+      <a href="{{ get_url(path='/roadmap/') }}">Roadmap</a>
+      <a href="{{ get_url(path='/security/nanoos-repo-signing-2026-12.asc') }}">Signing key</a>
+      <a href="{{ get_url(path='atom.xml') }}">Feed</a>
+      <a href="{{ config.extra.github }}">GitHub</a>
+    </div>
+  </div>
+</footer>
+<dialog class="lightbox" id="lightbox"><img alt=""><p></p></dialog>
+<script src="{{ get_url(path='js/site.js', cachebust=true) }}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

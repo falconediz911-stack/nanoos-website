@@ -1,0 +1,14 @@
+{% set wiki = get_section(path="wiki/_index.md") %}
+<aside class="wiki-side">
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the wiki" autocomplete="off" aria-label="Search the wiki">
+    <div class="results" id="results"></div>
+  </div>
+  <a href="{{ get_url(path='/wiki/') }}"{% if current == "/wiki/" %} class="on"{% endif %}>Wiki home</a>
+  {% for cat in wiki.extra.categories %}
+  <h4>{{ cat }}</h4>
+  {% for p in wiki.pages %}{% if p.extra.category == cat %}
+  <a href="{{ p.permalink | safe }}"{% if current == p.path %} class="on"{% endif %}>{{ p.extra.short | default(value=p.title) }}</a>
+  {% endif %}{% endfor %}
+  {% endfor %}
+</aside>

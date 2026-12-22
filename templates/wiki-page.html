@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="wiki">
+  {% set current = page.path %}{% include "partials/wiki-side.html" %}
+  <article class="article">
+    <h1>{{ page.title }}</h1>
+    <div class="meta">
+      {% if page.extra.applies %}Applies to {% for a in page.extra.applies %}<span class="badge">{{ a }}</span>{% endfor %}{% endif %}
+      {% if page.updated %}<span>· Updated {{ page.updated | date(format="%B %-d, %Y") }}</span>{% endif %}
+    </div>
+    {{ page.content | safe }}
+    <div class="edit">
+      <span>Something wrong or missing? <a href="{{ config.extra.edit_base }}{{ page.relative_path }}">Edit this page on GitHub</a></span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </article>
+  {% if page.toc | length > 0 %}
+  <nav class="toc" aria-label="On this page">
+    <h4>On this page</h4>
+    {% for h in page.toc %}<a href="{{ h.permalink | safe }}">{{ h.title }}</a>{% for c in h.children %}<a class="l3" href="{{ c.permalink | safe }}">{{ c.title }}</a>{% endfor %}{% endfor %}
+  </nav>
+  {% endif %}
+</div>
+{% endblock %}

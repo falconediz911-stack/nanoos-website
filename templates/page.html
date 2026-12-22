@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page"><div class="wrap article">
+  <h1>{{ page.title }}</h1>
+  {% if page.description %}<p class="muted">{{ page.description }}</p>{% endif %}
+  {{ page.content | safe }}
+</div></div>
+{% endblock %}

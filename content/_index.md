@@ -1,0 +1,50 @@
++++
+title = "NanoOS"
+template = "index.html"
+
+[extra]
+lead = "An Arch-based Linux that's tuned the day you install it: NanoOS kernels built for your CPU, every game launcher in one library, signed updates and Secure Boot that just work."
+
+[[extra.features]]
+title = "Tuned for your hardware"
+text = "The installer picks the NanoOS kernel that fits your CPU, with a znver build for Ryzen 7000 and 9000, and sets up NVIDIA or AMD drivers for you."
+link = "/wiki/kernels/"
+
+[[extra.features]]
+title = "Gaming, ready to go"
+text = "Steam, Proton, Gamescope and Game Mode come installed. Game Mode puts Steam, Heroic, Lutris and the rest into one library."
+link = "/wiki/game-mode/"
+
+[[extra.features]]
+title = "Safe by default"
+text = "Packages from NanoRepo are signed, Secure Boot works through a signed shim, and your disk can be encrypted with one switch in the installer."
+link = "/wiki/secure-boot/"
+
+[[extra.gallery]]
+file = "control-center"
+caption = "Control Center: your system at a glance"
+
+[[extra.gallery]]
+file = "welcome"
+caption = "Welcome: first steps after install"
+
+[[extra.gallery]]
+file = "kernel-manager"
+caption = "Kernel Manager: install and switch kernels"
+
+[[extra.editions]]
+name = "NanoOS Gaming"
+main = true
+text = "The full desktop for playing and everyday use."
+points = ["KDE Plasma by default, 7 other desktops", "Steam, Proton, Gamescope, Game Mode", "NanoOS kernels and the NanoOS apps"]
+
+[[extra.editions]]
+name = "NanoOS Basic"
+text = "A clean desktop without the gaming stack, for work and older machines."
+points = ["Same base and updates", "Lighter install", "Arrives after its fixes land"]
+
+[[extra.editions]]
+name = "NanoOS Handheld"
+text = "Built for gaming handhelds, booting straight into a controller-friendly session."
+points = ["Handheld kernels and tweaks", "Big-screen game session", "Arrives after its fixes land"]
++++

@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block content %}
+{% set rel = load_data(path="static/releases/latest.json") %}
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-logo" aria-hidden="true">
+      <div class="glow"></div>
+      <svg viewBox="0 0 256 256"><path d="M48 200 V56 H96 L150 140 V200 H102 L48 116 Z" fill="var(--accent)"/><path d="M160 104 H208 V200 H160 Z" fill="var(--accent)"/><rect x="160" y="56" width="48" height="48" fill="var(--accent-2)"/></svg>
+    </div>
+    <div>
+      <div class="eyebrow">NANOOS 2.0</div>
+      <h1>Your Linux, <span>Refined.</span></h1>
+      <p class="lead">{{ section.extra.lead }}</p>
+      <div class="actions">
+        <a class="btn" href="#download">Download NanoOS Gaming</a>
+        <a class="btn ghost" href="{{ get_url(path='/wiki/install/') }}">Install guide</a>
+      </div>
+      <div class="fileinfo" data-release="line">Version {{ rel.version }} · {{ rel.size / 1073741824 | round(precision=1) }} GB · x86_64</div>
+    </div>
+  </div>
+</section>
+
+<section class="block showcase" id="showcase">
+  <div class="wrap">
+    <button class="shot" type="button" data-full="{{ get_url(path='shots/game-mode-library.webp') }}" data-caption="Game Mode: every game from every launcher in one library">
+      <img src="{{ get_url(path='shots/game-mode-library.webp') }}" width="1600" height="900" alt="NanoOS Game Mode showing a game library">
+    </button>
+  </div>
+</section>
+
+<section class="block" id="features">
+  <div class="wrap">
+    <h2>Why NanoOS</h2>
+    <p class="sub">Arch underneath, without the weekend of setup. Everything below is there the first time you boot.</p>
+    <div class="grid3">
+      {% for f in section.extra.features %}
+      <div class="card"><h3>{{ f.title }}</h3><p>{{ f.text }}</p><a class="more" href="{{ get_url(path=f.link) }}">Read more →</a></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="block" id="screenshots">
+  <div class="wrap">
+    <h2>Take a look</h2>
+    <p class="sub">The NanoOS apps, written in Rust. Click any picture to see it full size.</p>
+    <div class="grid3">
+      {% for s in section.extra.gallery %}
+      <figure class="shot" style="margin:0" tabindex="0" role="button" data-full="{{ get_url(path='shots/' ~ s.file ~ '.webp') }}" data-caption="{{ s.caption }}">
+        <img src="{{ get_url(path='shots/' ~ s.file ~ '-small.webp') }}" loading="lazy" alt="{{ s.caption }}">
+        <figcaption>{{ s.caption }}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="block" id="editions">
+  <div class="wrap">
+    <h2>Editions</h2>
+    <p class="sub">One base, three ways to use it. Gaming is ready today; Basic and Handheld follow once they've had their polish.</p>
+    <div class="grid3">
+      {% for e in section.extra.editions %}
+      <div class="card edition{% if e.main %} main{% else %} off{% endif %}">
+        <div class="head"><h3>{{ e.name }}</h3>{% if e.main %}<span class="badge">Available</span>{% else %}<span class="badge soon">Coming soon</span>{% endif %}</div>
+        <p>{{ e.text }}</p>
+        <ul>{% for p in e.points %}<li>{{ p }}</li>{% endfor %}</ul>
+        {% if e.main %}<a class="btn small" href="#download">Download</a>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="block" id="download">
+  <div class="wrap">
+    <h2>Download</h2>
+    <p class="sub">Write the ISO to a USB stick, boot it, and follow the installer. The <a href="{{ get_url(path='/wiki/install/') }}">install guide</a> walks you through it.</p>
+    <div class="download">
+      <div class="card">
+        <h3>NanoOS Gaming <span data-release="version">{{ rel.version }}</span></h3>
+        <p data-release="summary">{{ rel.summary }}</p>
+        <dl class="kv">
+          <dt>Released</dt><dd data-release="date">{{ rel.published_at | date(format="%B %-d, %Y") }}</dd>
+          <dt>Size</dt><dd data-release="size">{{ rel.size / 1073741824 | round(precision=1) }} GB</dd>
+          <dt>SHA-256</dt><dd><span class="hash"><code data-release="sha256">{{ rel.sha256 }}</code><button class="icon-btn" type="button" data-copy="sha256" aria-label="Copy checksum" title="Copy">⧉</button></span></dd>
+        </dl>
+        <p style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn" data-release="download" href="{{ rel.download_url }}">Download ISO</a>
+          <a class="btn ghost" data-release="mirror" href="{{ rel.mirror_url }}">GitHub mirror</a>
+        </p>
+      </div>
+      <div class="card">
+        <h3>Before you start</h3>
+        <ul class="muted" style="padding-left:18px;margin:6px 0 12px">
+          <li>64-bit PC (x86_64), UEFI or BIOS</li>
+          <li>40 GB of disk space or more</li>
+          <li>NVIDIA RTX 20 series or newer, any recent AMD or Intel GPU</li>
+          <li>A USB stick of 4 GB or more</li>
+        </ul>
+        <p><a href="{{ get_url(path='/wiki/requirements/') }}">Full requirements</a> · <a href="{{ get_url(path='/wiki/install/#check-the-download') }}">Check the download</a> · <a href="{{ get_url(path='/wiki/secure-boot/') }}">Secure Boot</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,30 @@
+base_url = "https://nanoosproject.org"
+title = "NanoOS"
+description = "NanoOS: Arch-based Linux, tuned and ready. NanoSched kernels, NanoOS apps in Rust, signed updates and Secure Boot."
+default_language = "en"
+compile_sass = true
+minify_html = true
+generate_feeds = true
+feed_filenames = ["atom.xml"]
+
+# The wiki search reads this index (static/js/site.js), no search library.
+build_search_index = true
+
+[search]
+index_format = "fuse_json"
+include_title = true
+include_description = true
+include_content = true
+truncate_content_length = 1200
+
+[markdown]
+smart_punctuation = true
+external_links_target_blank = true
+
+[markdown.highlighting]
+theme = "catppuccin-mocha"
+
+[extra]
+github = "https://github.com/falconediz911-stack"
+repo = "https://github.com/falconediz911-stack/nanoos-website"
+edit_base = "https://github.com/falconediz911-stack/nanoos-website/edit/main/content/"

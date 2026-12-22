@@ -72,7 +72,7 @@ jobs:
               summary: "A new NanoOS ISO release is available. Verify the published checksum before using the image."
             };
 
-            const path = "public/releases/iso-latest.json";
+            const path = "static/releases/iso-latest.json";
             let existingSha;
             try {
               const existing = await github.rest.repos.getContent({

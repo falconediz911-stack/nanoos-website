@@ -1,0 +1,24 @@
++++
+title = "Roadmap"
+description = "What's done, what we're working on and what comes next."
+template = "page.html"
++++
+
+## Done in 2.0
+
+- All NanoOS apps rewritten in Rust: Welcome, Control Center, Kernel Manager and Game Mode. They start faster and use less memory.
+- Game Mode library that finds games from Steam, Heroic, Lutris, Bottles and more.
+- **nanoos-chroot**: repair an installed NanoOS from the live USB, with snapshots and one-click fixes.
+- A new website with its own wiki.
+
+## Working on now
+
+- **NanoOS CLI installer** (`nanoos-install`): a fast terminal installer next to the graphical one.
+- **NanoOS Basic** and **NanoOS Handheld** releases.
+- **nanochwd**: hardware detection that picks drivers and tweaks for your machine.
+
+## Next
+
+- **rate-mirrors-nano**: finds the fastest package mirrors near you.
+- **pkg-manage-util-nano**: one tool for packages from pacman, the AUR and Flatpak.
+- **nano-pastebin**: share a log or system report with one command when you ask for help.

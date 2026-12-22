@@ -1,0 +1,2 @@
+{% component note(title="", kind="") %}<div class="callout {{ kind }}">{% if title %}<strong>{{ title }}</strong>{% endif %}{{ body | markdown | safe }}</div>{% endcomponent note %}
+{% component shot(file, caption) %}<figure class="shot" style="margin:20px 0" tabindex="0" role="button" data-full="/shots/{{ file }}.webp" data-caption="{{ caption }}"><img src="/shots/{{ file }}.webp" loading="lazy" alt="{{ caption }}"><figcaption>{{ caption }}</figcaption></figure>{% endcomponent shot %}
