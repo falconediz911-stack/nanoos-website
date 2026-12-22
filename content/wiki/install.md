@@ -10,7 +10,7 @@ applies = ["Gaming", "Basic", "Handheld"]
 
 ## Download the ISO
 
-Get the newest ISO from the [download section](/#download). It's about 2.6 GB.
+Get the newest ISO for your edition from the [download section](/#download). They're between 2.4 and 3.5 GB.
 
 ## Check the download
 
@@ -38,7 +38,7 @@ Any of these work. Writing the ISO **erases everything on the stick**.
 - **dd** (Linux), where `/dev/sdX` is your stick, not your disk:
 
 ```bash
-sudo dd if=nanoos-gaming-2026.11.17-x86_64.iso of=/dev/sdX bs=4M status=progress oflag=sync
+sudo dd if=nanoos-gaming-2026.12.22-x86_64.iso of=/dev/sdX bs=4M status=progress oflag=sync
 ```
 
 ## Boot from the USB stick

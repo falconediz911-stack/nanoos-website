@@ -354,3 +354,19 @@ section.block h2, .article h1, .page h1 { letter-spacing: -0.04em; }
          background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(6px); }
 }
 
+// ------------------------------------------------------------ releases
+.badge { white-space: nowrap; }
+.badge.rc { background: var(--warn-bg); color: var(--warn); }
+.release { display: flex; flex-direction: column; scroll-margin-top: 96px; }
+.release.main { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.release .head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.release .head h3 { margin: 0; }
+.release .kv { grid-template-columns: 76px 1fr; margin-bottom: 18px; }
+.release .links { display: flex; gap: 10px; flex-wrap: wrap; margin: auto 0 0; }
+.before { margin-top: 16px; }
+.before ul { padding-left: 18px; margin: 6px 0 12px; columns: 2; column-gap: 40px; }
+@media (max-width: 760px) { .before ul { columns: 1; } }
+
+// jump links stop below the floating bar
+section.block { scroll-margin-top: 44px; }
+.article h2, .article h3 { scroll-margin-top: 96px; }

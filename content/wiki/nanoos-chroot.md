@@ -7,6 +7,10 @@ category = "Tools"
 applies = ["Gaming", "Basic", "Handheld"]
 +++
 
+{% <note kind="warning" title="Not on the ISO yet"> %}
+`nanoos-chroot` is finished but isn't on the current ISOs or in NanoRepo. It comes with the next ISO. Until then, use `arch-chroot` from the live USB.
+{% </note> %}
+
 When NanoOS won't boot, start the live USB and use `nanoos-chroot`. It finds your installed system, unlocks it if it's encrypted, mounts all of it and opens a shell inside it.
 
 ```bash

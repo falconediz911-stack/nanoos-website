@@ -7,6 +7,8 @@ category = "Tools"
 applies = ["Gaming", "Basic", "Handheld"]
 +++
 
+Install it with `sudo pacman -S nanochwd`.
+
 `nanochwd` looks at your CPU, graphics cards and devices, and tells you which drivers they need and which are missing. It uses the same rules as the NanoOS installer, so a fresh install and `nanochwd` always agree.
 
 ```bash

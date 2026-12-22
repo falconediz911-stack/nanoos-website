@@ -7,6 +7,10 @@ category = "Tools"
 applies = ["Gaming", "Basic", "Handheld"]
 +++
 
+{% <note kind="warning" title="The pastebin isn't online yet"> %}
+You can install `nano-pastebin` and clean logs with `nanopaste --print`, but uploading only works once the NanoOS pastebin server is online.
+{% </note> %}
+
 When you ask for help, people need your logs. `nanopaste` uploads them and gives you a link.
 
 ```bash

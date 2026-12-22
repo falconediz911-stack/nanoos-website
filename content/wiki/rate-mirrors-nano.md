@@ -7,6 +7,8 @@ category = "Tools"
 applies = ["Gaming", "Basic", "Handheld"]
 +++
 
+Install it with `sudo pacman -S rate-mirrors-nano`.
+
 Slow or out-of-date mirrors make updates crawl or fail. `rate-mirrors-nano` tests the mirrors **near you** and keeps the fastest.
 
 ```bash

@@ -36,19 +36,25 @@ caption = "Welcome: first steps after install"
 file = "kernel-manager"
 caption = "Kernel Manager: install and switch kernels"
 
+# An edition with `release` is downloadable (static/releases/<release>.json);
+# without it, it shows "Coming soon". `rc = true`: release candidate badge.
 [[extra.editions]]
+id = "gaming"
 name = "NanoOS Gaming"
 main = true
+release = "latest"
 text = "The full desktop for playing and everyday use."
 points = ["KDE Plasma by default, 7 other desktops", "Steam, Proton, Gamescope, Game Mode", "NanoOS kernels and the NanoOS apps"]
 
 [[extra.editions]]
+id = "basic"
 name = "NanoOS Basic"
 text = "A clean desktop without the gaming stack, for work and older machines."
-points = ["Same base and updates", "Lighter install", "Arrives after its fixes land"]
+points = ["Same base and signed updates", "Its own NanoOS Fluffy kernel", "Lighter install"]
 
 [[extra.editions]]
+id = "handheld"
 name = "NanoOS Handheld"
-text = "Built for gaming handhelds, booting straight into a controller-friendly session."
-points = ["Handheld kernels and tweaks", "Big-screen game session", "Arrives after its fixes land"]
+text = "For gaming handhelds: starts straight into Steam Gaming Mode, with the desktop one tap away."
+points = ["ROG Ally, Legion Go, Steam Deck, MSI Claw and more", "Kernels built for handheld CPUs", "Snapshot before every update, one-click rollback"]
 +++

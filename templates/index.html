@@ -24,7 +24,7 @@
         <a class="btn" href="#download">Download NanoOS Gaming</a>
         <a class="btn ghost" href="{{ get_url(path='/wiki/install/') }}">Install guide</a>
       </div>
-      <div class="fileinfo" data-release="line">Version {{ rel.version }} · {{ rel.size / 1073741824 | round(precision=1) }} GB · x86_64</div>
+      <div class="fileinfo" data-feed="/releases/latest.json"><span data-release="line">{{ rel.product }} {{ rel.version }} · {{ rel.size / 1073741824 | round(precision=1) }} GB · x86_64</span></div>
     </div>
   </div>
 </section>
@@ -67,14 +67,14 @@
 <section class="block" id="editions">
   <div class="wrap">
     <h2>Editions</h2>
-    <p class="sub">One base, three ways to use it. Gaming is ready today; Basic and Handheld follow once they've had their polish.</p>
+    <p class="sub">One base, three ways to use it.</p>
     <div class="grid3">
       {% for e in section.extra.editions %}
-      <div class="card edition{% if e.main %} main{% else %} off{% endif %}">
-        <div class="head"><h3>{{ e.name }}</h3>{% if e.main %}<span class="badge">Available</span>{% else %}<span class="badge soon">Coming soon</span>{% endif %}</div>
+      <div class="card edition{% if e.main %} main{% endif %}{% if not e.release %} off{% endif %}">
+        <div class="head"><h3>{{ e.name }}</h3>{% if not e.release %}<span class="badge soon">Coming soon</span>{% elif e.rc %}<span class="badge rc">Release candidate</span>{% else %}<span class="badge">Available</span>{% endif %}</div>
         <p>{{ e.text }}</p>
         <ul>{% for p in e.points %}<li>{{ p }}</li>{% endfor %}</ul>
-        {% if e.main %}<a class="btn small" href="#download">Download</a>{% endif %}
+        {% if e.release %}<a class="btn small" href="#download-{{ e.id }}">Download</a>{% endif %}
       </div>
       {% endfor %}
     </div>
@@ -85,30 +85,33 @@
   <div class="wrap">
     <h2>Download</h2>
     <p class="sub">Write the ISO to a USB stick, boot it, and follow the installer. The <a href="{{ get_url(path='/wiki/install/') }}">install guide</a> walks you through it.</p>
-    <div class="download">
-      <div class="card">
-        <h3>NanoOS Gaming <span data-release="version">{{ rel.version }}</span></h3>
-        <p data-release="summary">{{ rel.summary }}</p>
+    <div class="grid3 releases">
+      {% for e in section.extra.editions %}{% if e.release %}
+      {% set r = load_data(path="static/releases/" ~ e.release ~ ".json") %}
+      <div class="card release{% if e.main %} main{% endif %}" id="download-{{ e.id }}" data-feed="/releases/{{ e.release }}.json">
+        <div class="head"><h3>{{ e.name }} <span data-release="version">{{ r.version }}</span></h3>{% if e.rc %}<span class="badge rc">Release candidate</span>{% endif %}</div>
+        <p data-release="summary">{{ r.summary }}</p>
         <dl class="kv">
-          <dt>Released</dt><dd data-release="date">{{ rel.published_at | date(format="%B %-d, %Y") }}</dd>
-          <dt>Size</dt><dd data-release="size">{{ rel.size / 1073741824 | round(precision=1) }} GB</dd>
-          <dt>SHA-256</dt><dd><span class="hash"><code data-release="sha256">{{ rel.sha256 }}</code><button class="icon-btn" type="button" data-copy="sha256" aria-label="Copy checksum" title="Copy">⧉</button></span></dd>
+          <dt>Released</dt><dd data-release="date">{{ r.published_at | date(format="%B %-d, %Y") }}</dd>
+          <dt>Size</dt><dd data-release="size">{{ r.size / 1073741824 | round(precision=1) }} GB</dd>
+          <dt>SHA-256</dt><dd><span class="hash"><code data-release="sha256">{{ r.sha256 }}</code><button class="icon-btn" type="button" data-copy="sha256" aria-label="Copy the {{ e.name }} checksum" title="Copy">⧉</button></span></dd>
         </dl>
-        <p style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
-          <a class="btn" data-release="download" href="{{ rel.download_url }}">Download ISO</a>
-          <a class="btn ghost" data-release="mirror" href="{{ rel.mirror_url }}">GitHub mirror</a>
+        <p class="links">
+          <a class="btn" data-release="download" href="{{ r.download_url }}">Download ISO</a>
+          {% if r.mirror_url %}<a class="btn ghost" data-release="mirror" href="{{ r.mirror_url }}">GitHub mirror</a>{% endif %}
         </p>
       </div>
-      <div class="card">
-        <h3>Before you start</h3>
-        <ul class="muted" style="padding-left:18px;margin:6px 0 12px">
-          <li>64-bit PC (x86_64), UEFI or BIOS</li>
-          <li>40 GB of disk space or more</li>
-          <li>NVIDIA RTX 20 series or newer, any recent AMD or Intel GPU</li>
-          <li>A USB stick of 4 GB or more</li>
-        </ul>
-        <p><a href="{{ get_url(path='/wiki/requirements/') }}">Full requirements</a> · <a href="{{ get_url(path='/wiki/install/#check-the-download') }}">Check the download</a> · <a href="{{ get_url(path='/wiki/secure-boot/') }}">Secure Boot</a></p>
-      </div>
+      {% endif %}{% endfor %}
+    </div>
+    <div class="card before">
+      <h3>Before you start</h3>
+      <ul class="muted">
+        <li>64-bit PC (x86_64), UEFI or BIOS</li>
+        <li>40 GB of disk space or more</li>
+        <li>NVIDIA RTX 20 series or newer, any recent AMD or Intel GPU</li>
+        <li>A USB stick of 8 GB or more</li>
+      </ul>
+      <p><a href="{{ get_url(path='/wiki/requirements/') }}">Full requirements</a> · <a href="{{ get_url(path='/wiki/install/#check-the-download') }}">Check the download</a> · <a href="{{ get_url(path='/wiki/secure-boot/') }}">Secure Boot</a></p>
     </div>
   </div>
 </section>

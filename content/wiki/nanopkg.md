@@ -7,6 +7,8 @@ category = "Tools"
 applies = ["Gaming", "Basic", "Handheld"]
 +++
 
+Install it with `sudo pacman -S pkg-manage-util-nano`.
+
 `nanopkg` (full name `pkg-manage-util-nano`) shows what an update, install or removal will do (every package's version, download size and disk space) before anything changes.
 
 ```bash

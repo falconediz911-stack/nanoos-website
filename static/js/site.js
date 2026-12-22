@@ -47,21 +47,22 @@
     b.addEventListener("click", () => copy($("code", pre)?.innerText ?? pre.innerText, b));
     pre.appendChild(b);
   });
-  $$("[data-copy]").forEach((b) => b.addEventListener("click", () => copy($(`[data-release="${b.dataset.copy}"]`).textContent.trim(), b)));
+  $$("[data-copy]").forEach((b) => b.addEventListener("click", () => copy($(`[data-release="${b.dataset.copy}"]`, b.closest("[data-feed]") ?? document).textContent.trim(), b)));
 
-  // Fresh release info (the page is built with the version current at build time).
-  if ($("[data-release]")) {
-    fetch("/releases/latest.json", { cache: "no-cache" }).then((r) => r.ok && r.json()).then((rel) => {
+  // Fresh release info: each [data-feed] block re-reads its own release file
+  // (the page is built with the versions current at build time).
+  $$("[data-feed]").forEach((box) => {
+    fetch(box.dataset.feed, { cache: "no-cache" }).then((r) => r.ok && r.json()).then((rel) => {
       if (!rel || !rel.version) return;
       const gb = (rel.size / 1073741824).toFixed(1) + " GB";
-      const set = (k, v) => $$(`[data-release="${k}"]`).forEach((el) => (el.textContent = v));
+      const set = (k, v) => $$(`[data-release="${k}"]`, box).forEach((el) => (el.textContent = v));
       set("version", rel.version); set("summary", rel.summary); set("size", gb); set("sha256", rel.sha256);
-      set("line", `Version ${rel.version} · ${gb} · x86_64`);
+      set("line", `${rel.product} ${rel.version} · ${gb} · x86_64`);
       set("date", new Date(rel.published_at).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }));
-      $$('[data-release="download"]').forEach((a) => (a.href = rel.download_url));
-      $$('[data-release="mirror"]').forEach((a) => rel.mirror_url && (a.href = rel.mirror_url));
+      $$('[data-release="download"]', box).forEach((a) => (a.href = rel.download_url));
+      $$('[data-release="mirror"]', box).forEach((a) => rel.mirror_url && (a.href = rel.mirror_url));
     }).catch(() => {});
-  }
+  });
 
   // Wiki search: a small scored match over Zola's search index, no library.
   const input = $("#search"), out = $("#results");
