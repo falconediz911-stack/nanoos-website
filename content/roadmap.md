@@ -15,7 +15,7 @@ template = "page.html"
 
 - **NanoOS CLI installer** (`nanoos-install`): a fast terminal installer next to the graphical one.
 - **NanoOS Basic** and **NanoOS Handheld** releases.
-- **nanochwd**: hardware detection that picks drivers and tweaks for your machine.
+- **nanochwd**: hardware detection that picks the right drivers for your machine. Built, coming to NanoRepo soon.
 
 ## Next
 
