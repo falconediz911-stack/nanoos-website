@@ -19,6 +19,6 @@ template = "page.html"
 
 ## Next
 
-- **rate-mirrors-nano**: finds the fastest package mirrors near you.
-- **pkg-manage-util-nano**: one tool for packages from pacman, the AUR and Flatpak.
-- **nano-pastebin**: share a log or system report with one command when you ask for help.
+- **rate-mirrors-nano**: finds the fastest package mirrors near you. Built, coming to NanoRepo soon.
+- **nanopkg** (pkg-manage-util-nano): versions and sizes of every package before pacman changes anything. Built, coming to NanoRepo soon.
+- **nanopaste**: share a log or system report with private data hidden. Built; the pastebin server goes online later.
