@@ -3,9 +3,18 @@
 {% set rel = load_data(path="static/releases/latest.json") %}
 <section class="hero" id="top">
   <div class="wrap">
-    <div class="hero-logo" aria-hidden="true">
+    <div class="hero-visual" aria-hidden="true">
       <div class="glow"></div>
-      <svg viewBox="0 0 256 256"><path d="M48 200 V56 H96 L150 140 V200 H102 L48 116 Z" fill="var(--accent)"/><path d="M160 104 H208 V200 H160 Z" fill="var(--accent)"/><rect x="160" y="56" width="48" height="48" fill="var(--accent-2)"/></svg>
+      <div class="orbit orbit-1"><span class="sat"></span></div>
+      <div class="orbit orbit-2"><span class="sat"></span></div>
+      <div class="orbit orbit-3"></div>
+      <div class="emblem">
+        <div class="emblem-inner">
+          <svg viewBox="0 0 256 256"><path d="M48 200 V56 H96 L150 140 V200 H102 L48 116 Z" fill="var(--accent)"/><path d="M160 104 H208 V200 H160 Z" fill="var(--accent)"/><rect x="160" y="56" width="48" height="48" fill="var(--accent-2)"/></svg>
+        </div>
+      </div>
+      <div class="chip chip-top"><span class="dot"></span>Built on Arch</div>
+      <div class="chip chip-bottom"><span class="num">01</span>Glacier experience</div>
     </div>
     <div>
       <div class="eyebrow">NANOOS 2.0</div>

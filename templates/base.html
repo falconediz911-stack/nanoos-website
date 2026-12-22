@@ -13,14 +13,17 @@
 <meta name="theme-color" content="#0b1118">
 <link rel="icon" href="{{ get_url(path='favicon.svg') }}" type="image/svg+xml">
 <link rel="alternate" type="application/atom+xml" title="NanoOS news" href="{{ get_url(path='atom.xml') }}">
+<link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ get_url(path='style.css', cachebust=true) }}">
 <script>try{var s=localStorage.getItem("theme");if(s)document.documentElement.dataset.theme=s;else if(matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.dataset.theme="light"}catch(e){}</script>
 {% block head %}{% endblock %}
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="liquid-glass" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="12" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 {% if current_path is defined %}{% set here = current_path %}{% else %}{% set here = "/404" %}{% endif %}
 <header class="topbar">
-  <div class="wrap">
+  <div class="wrap lg-refract">
     <a class="brand" href="{{ get_url(path='/') }}"><img src="{{ get_url(path='img/logo.svg') }}" alt="">NanoOS</a>
     <nav class="nav" id="nav">
       <a href="{{ get_url(path='/') }}#features"{% if here == "/" %} class="on"{% endif %}>Features</a>
