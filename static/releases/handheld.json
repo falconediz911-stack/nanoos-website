@@ -8,5 +8,6 @@
   "summary": "Nearly finished, but still being tested. Back up your device first and tell us what breaks.",
   "download_url": "https://download.nanoosproject.org/nanoos-handheld-2026.12.22-x86_64.iso",
   "sha256": "f3692e45738c677164af16c6fd81aee6eea1d43aafb916e86781d0bd0a55787c",
-  "size": 2701164544
+  "size": 2701164544,
+  "mirror_url": "https://github.com/falconediz911-stack/NanoRepo/releases/tag/iso-handheld-1.0-rc1"
 }

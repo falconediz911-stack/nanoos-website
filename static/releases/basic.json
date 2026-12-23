@@ -8,5 +8,6 @@
   "summary": "The first NanoOS Basic: a clean KDE Plasma desktop on the same base.",
   "download_url": "https://download.nanoosproject.org/nanoos-basic-2026.12.22-x86_64.iso",
   "sha256": "f7c3f2f8aa6ca9867e5bffcac86b9c44fd52730868338bd0a4933cc47b656423",
-  "size": 2572451840
+  "size": 2572451840,
+  "mirror_url": "https://github.com/falconediz911-stack/NanoRepo/releases/tag/iso-basic-1.0"
 }
