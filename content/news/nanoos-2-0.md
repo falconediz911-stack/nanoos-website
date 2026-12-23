@@ -28,4 +28,4 @@ The old one-page site is gone. Guides now live in the [wiki](/wiki/), where you 
 
 ## What's next
 
-[NanoOS Basic 1.0](/news/nanoos-basic-1-0/) is out too, and a NanoOS Handheld release candidate is next. After that: a terminal installer and nanoos-chroot on the live USB. The [roadmap](/roadmap/) has the full list.
+[NanoOS Basic 1.0](/news/nanoos-basic-1-0/) is out too, and so is a [NanoOS Handheld release candidate](/news/nanoos-handheld-1-0-rc/). After that: a terminal installer and nanoos-chroot on the live USB. The [roadmap](/roadmap/) has the full list.

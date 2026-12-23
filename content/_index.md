@@ -56,6 +56,8 @@ points = ["Same base and signed updates", "Its own NanoOS Fluffy kernel", "Light
 [[extra.editions]]
 id = "handheld"
 name = "NanoOS Handheld"
+release = "handheld"
+rc = true
 text = "For gaming handhelds: starts straight into Steam Gaming Mode, with the desktop one tap away."
 points = ["ROG Ally, Legion Go, Steam Deck, MSI Claw and more", "Kernels built for handheld CPUs", "Snapshot before every update, one-click rollback"]
 +++

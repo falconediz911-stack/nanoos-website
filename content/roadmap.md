@@ -15,7 +15,7 @@ template = "page.html"
 ## Working on now
 
 - **NanoOS CLI installer** (`nanoos-install`): a fast terminal installer next to the graphical one.
-- **NanoOS Handheld**: the first release candidate.
+- **NanoOS Handheld 1.0**: the release candidate is out; the final release follows once it has been tested on more devices.
 - **nanoos-chroot**: repair an installed NanoOS from the live USB, with snapshots and one-word fixes. Built, coming with the next ISO.
 
 ## Next
