@@ -7,7 +7,7 @@ category = "Hardware"
 applies = ["Gaming", "Basic", "Handheld"]
 +++
 
-The installer sets up NVIDIA's open driver (`nvidia-open-dkms`) when it finds an RTX 20 series or newer card.
+The installer sets up NVIDIA's open driver (`nvidia-open-dkms`) when it finds a GTX 16, RTX 20 series or newer card. Older cards use the open-source driver (see [System requirements](/wiki/requirements/#graphics)).
 
 ## Check that it's working
 
